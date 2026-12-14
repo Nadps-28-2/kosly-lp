@@ -1,0 +1,775 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kosly — Kelola kos tanpa buku catatan | kosly.web.id</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body class="kosly-body text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col text-light-on-surface dark:text-dark-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Top Navbar -->
+    <header class="site-header sticky top-0 z-40 border-b border-transparent transition-all duration-300">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Brand + Tagline -->
+        <a href="#top" class="flex items-center gap-gutter-md shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary rounded-sm">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODQgNTYiIGZpbGw9Im5vbmUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iTG9nbyBLb3NseSI+CiAgPCEtLSBTYWZlIHNwYWNlIG9uIGFsbCBzaWRlcyAtLT4KICA8cGF0aAogICAgZD0iTTI4IDhMMTAgMjIuM0M5IDIzLjEgOC41IDI0LjMgOC41IDI1LjZWNDNDOC41IDQ1LjIgMTAuMyA0NyAxMi41IDQ3SDQzLjVDNDUuNyA0NyA0Ny41IDQ1LjIgNDcuNSA0M1YyNS42QzQ3LjUgMjQuMyA0NyAyMy4xIDQ2IDIyLjNMMjggOFoiCiAgICBmaWxsPSIjMEY2RTU2IgogIC8+CiAgPHBhdGgKICAgIGQ9Ik0yMC41IDIyLjVWMzkuNU0yMC41IDMxLjhMMzMgMjIuNU0yNi4yIDI3LjZMMzUgMzkuNSIKICAgIHN0cm9rZT0iI0ZGRkZGRiIKICAgIHN0cm9rZS13aWR0aD0iNCIKICAgIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICAgIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgLz4KICA8dGV4dAogICAgeD0iNTkiCiAgICB5PSIzOSIKICAgIGZvbnQtZmFtaWx5PSInUGx1cyBKYWthcnRhIFNhbnMnLCBzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiCiAgICBmb250LXNpemU9IjMwIgogICAgZm9udC13ZWlnaHQ9IjgwMCIKICAgIGxldHRlci1zcGFjaW5nPSItMC44IgogID4KICAgIDx0c3BhbiBmaWxsPSIjMDQzNDJDIj5rb3M8L3RzcGFuPjx0c3BhbiBmaWxsPSIjMUQ5RTc1Ij5seTwvdHNwYW4+CiAgPC90ZXh0Pgo8L3N2Zz4K" alt="Logo Kosly" class="h-9 w-auto block dark:hidden">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODQgNTYiIGZpbGw9Im5vbmUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iTG9nbyBLb3NseSB1bnR1ayBsYXRhciBnZWxhcCI+CiAgPCEtLSBTYWZlIHNwYWNlIG9uIGFsbCBzaWRlcyAtLT4KICA8cGF0aAogICAgZD0iTTI4IDhMMTAgMjIuM0M5IDIzLjEgOC41IDI0LjMgOC41IDI1LjZWNDNDOC41IDQ1LjIgMTAuMyA0NyAxMi41IDQ3SDQzLjVDNDUuNyA0NyA0Ny41IDQ1LjIgNDcuNSA0M1YyNS42QzQ3LjUgMjQuMyA0NyAyMy4xIDQ2IDIyLjNMMjggOFoiCiAgICBmaWxsPSIjMUQ5RTc1IgogIC8+CiAgPHBhdGgKICAgIGQ9Ik0yMC41IDIyLjVWMzkuNU0yMC41IDMxLjhMMzMgMjIuNU0yNi4yIDI3LjZMMzUgMzkuNSIKICAgIHN0cm9rZT0iIzBDMTgxNSIKICAgIHN0cm9rZS13aWR0aD0iNCIKICAgIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICAgIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgLz4KICA8dGV4dAogICAgeD0iNTkiCiAgICB5PSIzOSIKICAgIGZvbnQtZmFtaWx5PSInUGx1cyBKYWthcnRhIFNhbnMnLCBzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiCiAgICBmb250LXNpemU9IjMwIgogICAgZm9udC13ZWlnaHQ9IjgwMCIKICAgIGxldHRlci1zcGFjaW5nPSItMC44IgogID4KICAgIDx0c3BhbiBmaWxsPSIjRTFGNUVFIj5rb3M8L3RzcGFuPjx0c3BhbiBmaWxsPSIjMUQ5RTc1Ij5seTwvdHNwYW4+CiAgPC90ZXh0Pgo8L3N2Zz4K" alt="Logo Kosly" class="h-9 w-auto hidden dark:block">
+          <span class="hidden sm:inline-block pl-gutter-md border-l border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Kelola kos tanpa buku catatan
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-gutter-xl">
+          <a href="#fitur" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Fitur</a>
+          <a href="#harga" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Harga</a>
+          <a href="#faq" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">FAQ</a>
+          <a href="#kontak" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">Kontak</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+          <!-- Light/Dark Toggle -->
+          <button id="theme-toggle" data-theme-toggle data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Ubah mode terang atau gelap" class="inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span class="material-symbols-outlined text-title-lg block dark:hidden" aria-hidden="true">dark_mode</span>
+            <span class="material-symbols-outlined text-title-lg hidden dark:block" aria-hidden="true">light_mode</span>
+          </button>
+
+          <a href="https://app.kosly.web.id/masuk" class="hidden sm:inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded font-label text-label-md text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change">
+            Masuk
+          </a>
+
+          <a href="https://app.kosly.web.id/daftar" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-gutter-sm sm:py-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+            <span data-design-text-token="label-lg">Mulai Trial 7 Hari Gratis</span>
+          </a>
+          <button type="button" id="menu-open" aria-label="Buka menu" aria-controls="drawer" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="drawer" class="drawer lg:hidden" aria-hidden="true">
+      <div class="drawer-overlay" data-drawer-close></div>
+      <aside class="drawer-panel bg-light-surface dark:bg-dark-surface border-l border-light-outline-variant dark:border-dark-outline-variant" role="dialog" aria-modal="true" aria-label="Menu navigasi">
+        <div class="flex items-center justify-between p-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Menu</span>
+          <button type="button" data-drawer-close aria-label="Tutup menu" class="inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <nav class="flex flex-col p-gutter-md" aria-label="Navigasi seluler">
+          <a href="#fitur" data-drawer-close class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-md rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container">Fitur</a>
+          <a href="#harga" data-drawer-close class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-md rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container">Harga</a>
+          <a href="#faq" data-drawer-close class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-md rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container">FAQ</a>
+          <a href="#kontak" data-drawer-close class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-md rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container">Kontak</a>
+        </nav>
+        <div class="mt-auto flex flex-col gap-gutter-md p-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <button type="button" data-theme-toggle class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined block dark:hidden" aria-hidden="true">dark_mode</span><span class="material-symbols-outlined hidden dark:block" aria-hidden="true">light_mode</span>
+            <span class="block dark:hidden">Mode gelap</span><span class="hidden dark:block">Mode terang</span>
+          </button>
+          <a href="https://app.kosly.web.id/masuk" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Masuk</a>
+          <a href="https://app.kosly.web.id/daftar" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Mulai Trial 7 Hari Gratis</a>
+        </div>
+      </aside>
+    </div>
+
+    <main id="top" class="flex-1">
+
+      <!-- 2. Hero Section -->
+      <section class="hero-bg kosly-sec py-section-sm lg:py-section-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+          <!-- Left Column: Copy & CTAs -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+              <span class="material-symbols-outlined text-label-lg text-light-primary dark:text-dark-primary" aria-hidden="true">verified</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="hidden sm:inline">Platform&nbsp;</span>Manajemen Kos Indonesia • Trial Gratis 7 Hari</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Kelola kamar, penghuni, tagihan, dan perawatan kos dalam satu tempat.
+            </h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+              Tinggalkan buku catatan dan spreadsheet yang rawan selisih. Mulai dengan <strong class="font-semibold text-light-on-surface dark:text-dark-on-surface">Trial Gratis 7 Hari</strong> tanpa ikatan kontrak jangka panjang, serta pembayaran mudah melalui <strong class="font-semibold text-light-on-surface dark:text-dark-on-surface">Midtrans</strong> (QRIS, Virtual Account Bank, dan E-Wallet).
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="https://app.kosly.web.id/daftar" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                <span data-design-text-token="label-lg">Mulai Trial 7 Hari Gratis</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#harga" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                <span data-design-text-token="label-lg">Lihat Paket Harga</span>
+              </a>
+            </div>
+
+            <!-- Trust Micro-Points -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Trial 7 hari tanpa kartu kredit</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tagihan &amp; kwitansi otomatis</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">check_circle</span>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ekspor PDF &amp; Excel siap pakai</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Clean Dashboard Preview Card -->
+          <div class="lg:col-span-6 hero-preview">
+            <div class="preview-card rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md sm:gap-gutter-lg">
+              <!-- Preview Top Bar -->
+              <div class="flex items-center justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex items-center gap-gutter-md min-w-0">
+                  <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJJa29uIEtvc2x5Ij4KICA8IS0tIFNhZmUgc3BhY2UgYXJvdW5kIGljb24gbWF0Y2hpbmcgZGVzaWduIGd1aWRlIC0tPgogIDxwYXRoCiAgICBkPSJNMzIgOEwxMCAyNS41QzguNyAyNi41IDggMjggOCAyOS43VjUxQzggNTMuOCAxMC4yIDU2IDEzIDU2SDUxQzUzLjggNTYgNTYgNTMuOCA1NiA1MVYyOS43QzU2IDI4IDU1LjMgMjYuNSA1NCAyNS41TDMyIDhaIgogICAgZmlsbD0iIzBGNkU1NiIKICAvPgogIDwhLS0gTGV0dGVyIEsgaW5zaWRlIGhvdXNlIC0tPgogIDxwYXRoCiAgICBkPSJNMjIuNSAyNlY0N00yMi41IDM3LjVMMzggMjZNMjkuNSAzMi4zTDQwLjUgNDciCiAgICBzdHJva2U9IiNGRkZGRkYiCiAgICBzdHJva2Utd2lkdGg9IjQuOCIKICAgIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICAgIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgLz4KICA8Y2lyY2xlIGN4PSI0Mi41IiBjeT0iMjQiIHI9IjMiIGZpbGw9IiMxRDlFNzUiIC8+Cjwvc3ZnPgo=" alt="Ikon Kosly" class="w-8 h-8 rounded-sm">
+                  <div>
+                    <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Kos Harmoni Dago</p>
+                    <p class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ringkasan · Desember 2026</p>
+                  </div>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="shrink-0 whitespace-nowrap inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm">
+                  <span data-design-text-token="label-sm">32 Kamar</span>
+                </span>
+              </div>
+
+              <!-- 3 Key Metrics Row -->
+              <div class="kpi-grid grid grid-cols-3 gap-gutter-sm sm:gap-gutter-md">
+                <div class="p-gutter-sm sm:p-gutter-md min-w-0 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Okupansi Kamar</span>
+                  <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">28 / 32</span>
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">87,5% terisi</span>
+                </div>
+
+                <div class="p-gutter-sm sm:p-gutter-md min-w-0 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tagihan Lunas</span>
+                  <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">24 / 28</span>
+                  <span class="font-label text-label-sm text-light-success dark:text-dark-success tabular-nums">86% lunas</span>
+                </div>
+
+                <div class="p-gutter-sm sm:p-gutter-md min-w-0 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Perawatan Aktif</span>
+                  <span class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">1</span>
+                  <span class="font-label text-label-sm text-light-warning dark:text-dark-warning">Servis AC</span>
+                </div>
+              </div>
+
+              <div role="tablist" aria-label="Pratinjau dashboard" class="grid grid-cols-3 gap-gutter-xs p-1 rounded-md bg-light-surface-container dark:bg-dark-surface-container">
+                <button type="button" role="tab" aria-selected="true" data-tab="ringkasan" class="tab-btn whitespace-nowrap px-gutter-sm sm:px-gutter-md py-gutter-sm rounded font-label text-xs sm:text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Ringkasan</button>
+                <button type="button" role="tab" aria-selected="false" data-tab="tagihan" class="tab-btn whitespace-nowrap px-gutter-sm sm:px-gutter-md py-gutter-sm rounded font-label text-xs sm:text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="sm:hidden">Tagihan</span><span class="hidden sm:inline">Tagihan &amp; Kwitansi</span></button>
+                <button type="button" role="tab" aria-selected="false" data-tab="perawatan" class="tab-btn whitespace-nowrap px-gutter-sm sm:px-gutter-md py-gutter-sm rounded font-label text-xs sm:text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Perawatan</button>
+              </div>
+
+              <!-- Live Billing & Maintenance List -->
+              <div class="tab-panel flex flex-col gap-gutter-sm" data-tab-panel="ringkasan" role="tabpanel">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Aktivitas Tagihan &amp; Perawatan Terbaru</span>
+                  <span class="hidden sm:inline font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">app.kosly.web.id</span>
+                </div>
+
+                <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-lowest">
+                  <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+                    <div class="flex items-center gap-gutter-md min-w-0">
+                      <span class="shrink-0 whitespace-nowrap font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">K-101</span>
+                      <div class="min-w-0">
+                        <p class="truncate font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Andi Pratama</p>
+                        <p class="truncate font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Kwitansi #INV-2026-101 terkirim via WhatsApp</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-gutter-md shrink-0">
+                      <span class="hidden sm:inline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp1.450.000</span>
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm">Lunas</span>
+                    </div>
+                  </div>
+
+                  <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+                    <div class="flex items-center gap-gutter-md min-w-0">
+                      <span class="shrink-0 whitespace-nowrap font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">K-104</span>
+                      <div class="min-w-0">
+                        <p class="truncate font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Siti Rahma</p>
+                        <p class="truncate font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Jatuh tempo 15 Des 2026</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-gutter-md shrink-0">
+                      <span class="hidden sm:inline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp1.350.000</span>
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Menunggu</span>
+                    </div>
+                  </div>
+
+                  <div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+                    <div class="flex items-center gap-gutter-md min-w-0">
+                      <span class="shrink-0 whitespace-nowrap font-mono text-mono-md text-light-warning dark:text-dark-warning tabular-nums">K-204</span>
+                      <div class="min-w-0">
+                        <p class="truncate font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Perawatan AC &amp; Filter</p>
+                        <p class="truncate font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Teknisi dijadwalkan pukul 14.00 WIB</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-gutter-md shrink-0">
+                      <span class="hidden sm:inline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp150.000</span>
+                      <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-sm">Perawatan</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-panel flex flex-col gap-gutter-sm" data-tab-panel="tagihan" role="tabpanel" hidden>
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Tagihan Desember 2026 · Kwitansi digital</span>
+                <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-lowest"><div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md"><div class="flex items-center gap-gutter-md min-w-0"><span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">K-101</span><div class="min-w-0"><p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate">Andi Pratama</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Kwitansi #INV-2026-101 terkirim</p></div></div><div class="flex items-center gap-gutter-md shrink-0"><span class="hidden sm:inline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp1.450.000</span><span class="px-gutter-sm py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm">Lunas</span></div></div><div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md"><div class="flex items-center gap-gutter-md min-w-0"><span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">K-102</span><div class="min-w-0"><p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate">Dewi Lestari</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Kwitansi #INV-2026-102 dicetak</p></div></div><div class="flex items-center gap-gutter-md shrink-0"><span class="hidden sm:inline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp1.400.000</span><span class="px-gutter-sm py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm">Lunas</span></div></div><div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md"><div class="flex items-center gap-gutter-md min-w-0"><span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">K-104</span><div class="min-w-0"><p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate">Siti Rahma</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Jatuh tempo 15 Des 2026</p></div></div><div class="flex items-center gap-gutter-md shrink-0"><span class="hidden sm:inline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp1.350.000</span><span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Menunggu</span></div></div><div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md"><div class="flex items-center gap-gutter-md min-w-0"><span class="font-mono text-mono-md text-light-warning dark:text-dark-warning tabular-nums">K-109</span><div class="min-w-0"><p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate">Rizky Maulana</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Terlambat 3 hari · pengingat WA</p></div></div><div class="flex items-center gap-gutter-md shrink-0"><span class="hidden sm:inline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp1.500.000</span><span class="px-gutter-sm py-gutter-xs rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm">Terlambat</span></div></div></div>
+              </div>
+              <div class="tab-panel flex flex-col gap-gutter-sm" data-tab-panel="perawatan" role="tabpanel" hidden>
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Catatan perawatan kamar &amp; area umum</span>
+                <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-lowest"><div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md"><div class="flex items-center gap-gutter-md min-w-0"><span class="font-mono text-mono-md text-light-warning dark:text-dark-warning tabular-nums">K-204</span><div class="min-w-0"><p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate">Servis AC &amp; filter</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Teknisi dijadwalkan pukul 14.00 WIB</p></div></div><div class="flex items-center gap-gutter-md shrink-0"><span class="hidden sm:inline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp150.000</span><span class="px-gutter-sm py-gutter-xs rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-sm">Dikerjakan</span></div></div><div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md"><div class="flex items-center gap-gutter-md min-w-0"><span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">K-112</span><div class="min-w-0"><p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate">Lampu kamar mati</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Listrik · selesai 10 Des 2026</p></div></div><div class="flex items-center gap-gutter-md shrink-0"><span class="hidden sm:inline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp45.000</span><span class="px-gutter-sm py-gutter-xs rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm">Selesai</span></div></div><div class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md"><div class="flex items-center gap-gutter-md min-w-0"><span class="font-mono text-mono-md text-light-primary dark:text-dark-primary tabular-nums">AREA</span><div class="min-w-0"><p class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate">Pompa air lantai 2</p><p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Area umum · menunggu suku cadang</p></div></div><div class="flex items-center gap-gutter-md shrink-0"><span class="hidden sm:inline font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp275.000</span><span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Dijadwalkan</span></div></div></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 3. Core Features Grid (6 cards) -->
+      <section id="fitur" class="kosly-sec sec-surface py-section-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Semua kebutuhan operasional kos, terintegrasi rapi.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Dirancang khusus untuk pemilik dan pengelola kos di Indonesia agar pencatatan kamar, penagihan, dan perawatan properti berjalan tertib setiap bulan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Feature 1 -->
+            <article data-reveal data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 shrink-0 rounded flex items-center justify-center bg-light-surface-variant dark:bg-dark-surface-variant text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">meeting_room</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Manajemen Kamar &amp; Penghuni
+                </h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Kelola status setiap kamar (terisi, kosong, atau perbaikan), tarif sewa, serta profil penghuni lengkap beserta tanggal masuk dan kontak darurat.
+              </p>
+            </article>
+
+            <!-- Feature 2 -->
+            <article data-reveal data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 shrink-0 rounded flex items-center justify-center bg-light-surface-variant dark:bg-dark-surface-variant text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Tagihan Bulanan &amp; Kwitansi Digital
+                </h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Buat tagihan sewa bulanan beserta biaya tambahan secara terstruktur, catat pelunasan, dan terbitkan kwitansi digital resmi untuk penghuni.
+              </p>
+            </article>
+
+            <!-- Feature 3 -->
+            <article data-reveal data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 shrink-0 rounded flex items-center justify-center bg-light-surface-variant dark:bg-dark-surface-variant text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Pengingat &amp; Komunikasi WhatsApp
+                </h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Kirim pengingat jatuh tempo dan tautan kwitansi langsung ke WhatsApp penghuni dengan format pesan yang sopan, jelas, dan siap kirim.
+              </p>
+            </article>
+
+            <!-- Feature 4 -->
+            <article data-reveal data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 shrink-0 rounded flex items-center justify-center bg-light-surface-variant dark:bg-dark-surface-variant text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">build</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Catatan Perawatan Kamar &amp; Area Umum
+                </h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Catat setiap keluhan kerusakan, jadwal servis AC, perbaikan keran, hingga biaya pemeliharaan area umum agar riwayat properti selalu terdokumentasi.
+              </p>
+            </article>
+
+            <!-- Feature 5 -->
+            <article data-reveal data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 shrink-0 rounded flex items-center justify-center bg-light-surface-variant dark:bg-dark-surface-variant text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">analytics</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Rekap Keuangan &amp; Ekspor Laporan (Excel &amp; PDF)
+                </h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Pantau pemasukan sewa dan pengeluaran perawatan secara otomatis, lalu unduh rekap bulanan dalam format Excel atau PDF kapan saja dibutuhkan.
+              </p>
+            </article>
+
+            <!-- Feature 6 -->
+            <article data-reveal data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="h-full flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+              <header class="flex items-center gap-gutter-md">
+                <div class="w-11 h-11 shrink-0 rounded flex items-center justify-center bg-light-surface-variant dark:bg-dark-surface-variant text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">group_add</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                  Akses Multi-User &amp; Pengaturan Rekening/E-Wallet Kwitansi
+                </h3>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Berikan akses terpisah untuk pemilik dan penjaga kos, serta atur detail rekening bank atau e-wallet yang tampil pada setiap kwitansi digital.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Pricing Section -->
+      <section id="harga" class="kosly-sec sec-tint py-section-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Harga transparan tanpa biaya tersembunyi.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Semua paket sudah mencakup akses penuh ke seluruh fitur Kosly untuk 1 properti hingga 40 kamar. Mulai dengan Trial 7 Hari Gratis.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <!-- Plan 1: Trial 7 Hari -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+              <div class="flex flex-col gap-gutter-lg">
+                <header class="flex flex-col gap-gutter-xs">
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Trial 7 Hari</h3>
+                  <div class="flex items-baseline gap-gutter-xs">
+                    <span class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">Gratis</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/ 7 hari pertama</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Kapasitas: 1 Properti · Maksimal 40 kamar
+                  </p>
+                </header>
+
+                <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Fitur termasuk:</span>
+                  <ul class="flex flex-col gap-gutter-sm">
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Manajemen kamar &amp; penghuni</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tagihan bulanan &amp; kwitansi digital</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pengingat &amp; komunikasi WhatsApp</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Catatan perawatan kamar &amp; area umum</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rekap keuangan &amp; ekspor Excel/PDF</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Akses multi-user &amp; pengaturan rekening/e-wallet kwitansi</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-md">
+                <a href="https://app.kosly.web.id/daftar" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                  <span data-design-text-token="label-lg">Mulai Trial Gratis</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Plan 2: Paket Bulanan (Recommended) -->
+            <article data-price-main data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-lg border-2 border-light-primary dark:border-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container">
+              <div class="flex flex-col gap-gutter-lg">
+                <header class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Paket Bulanan</h3>
+                    <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Hemat 20%</span>
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap items-baseline gap-x-gutter-xs">
+                    <span class="w-full font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-through tabular-nums">Rp99.000</span><span class="font-display text-headline-lg text-light-primary dark:text-dark-primary tabular-nums">Rp79.000</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/ bulan</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Kapasitas: 1 Properti · Maksimal 40 kamar, tanpa kontrak jangka panjang
+                  </p>
+                  <p class="font-label text-label-sm text-light-primary dark:text-dark-primary">
+                    Pembayaran: Midtrans Snap (QRIS, VA Bank, E-Wallet)
+                  </p>
+                </header>
+
+                <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Fitur termasuk:</span>
+                  <ul class="flex flex-col gap-gutter-sm">
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Manajemen kamar &amp; penghuni</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tagihan bulanan &amp; kwitansi digital</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pengingat &amp; komunikasi WhatsApp</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Catatan perawatan kamar &amp; area umum</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rekap keuangan &amp; ekspor Excel/PDF</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Akses multi-user &amp; pengaturan rekening/e-wallet kwitansi</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-md">
+                <a href="https://app.kosly.web.id/daftar" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                  <span data-design-text-token="label-lg">Pilih Paket Bulanan</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Plan 3: Paket Tahunan -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+              <div class="flex flex-col gap-gutter-lg">
+                <header class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Paket Tahunan</h3>
+                    <span class="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant dark:bg-dark-surface-variant text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">
+                      Hemat Rp198.000
+                    </span>
+                  </div>
+                  <div class="flex flex-wrap items-baseline gap-x-gutter-xs">
+                    <span class="w-full font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant line-through tabular-nums">Rp948.000</span><span class="font-display text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums">Rp750.000</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">/ tahun</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Kapasitas: 1 Properti · Maksimal 40 kamar, lebih hemat untuk pengelolaan jangka panjang
+                  </p>
+                  <p class="font-label text-label-sm text-light-primary dark:text-dark-primary">
+                    Pembayaran: Midtrans Snap (QRIS, VA Bank, E-Wallet)
+                  </p>
+                </header>
+
+                <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+                  <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Fitur termasuk:</span>
+                  <ul class="flex flex-col gap-gutter-sm">
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Manajemen kamar &amp; penghuni</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tagihan bulanan &amp; kwitansi digital</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pengingat &amp; komunikasi WhatsApp</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Catatan perawatan kamar &amp; area umum</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Rekap keuangan &amp; ekspor Excel/PDF</span>
+                    </li>
+                    <li class="flex items-start gap-gutter-sm">
+                      <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">check</span>
+                      <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Akses multi-user &amp; pengaturan rekening/e-wallet kwitansi</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-md">
+                <a href="https://app.kosly.web.id/daftar" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                  <span data-design-text-token="label-lg">Pilih Paket Tahunan</span>
+                </a>
+              </footer>
+            </article>
+
+          </div>
+
+          <div class="flex items-center gap-gutter-md p-gutter-lg rounded-lg bg-light-primary-container text-light-on-primary-container">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">savings</span>
+            <p class="font-title text-title-md">Hemat <strong>Rp198.000/tahun</strong> dengan Paket Tahunan dibandingkan membayar Paket Bulanan selama 12 bulan.</p>
+          </div>
+
+          <!-- Midtrans Payment Trust Strip -->
+          <div class="p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-headline-sm text-light-primary dark:text-dark-primary" aria-hidden="true">lock</span>
+              <div>
+                <p class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Pembayaran Langganan Terverifikasi via Midtrans Snap</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Aktivasi paket otomatis setelah pembayaran terkonfirmasi melalui kanal resmi Indonesia.</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="px-gutter-md py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">QRIS</span>
+              <span class="px-gutter-md py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">VA Bank (BCA, Mandiri, BNI, BRI)</span>
+              <span class="px-gutter-md py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">E-Wallet (GoPay, ShopeePay, OVO, DANA)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. How It Works (3 steps) -->
+      <section class="kosly-sec sec-surface py-section-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Mulai kelola kos dalam tiga langkah sederhana.
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Tidak perlu instalasi rumit. Seluruh sistem berjalan langsung di browser melalui app.kosly.web.id.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-primary dark:text-dark-primary">Langkah 1</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">person_add</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                1. Daftar Akun &amp; Mulai Trial 7 Hari
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Buat akun pemilik kos di app.kosly.web.id dan langsung aktifkan masa coba gratis 7 hari untuk 1 properti hingga 40 kamar.
+              </p>
+            </article>
+
+            <article class="h-full p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-primary dark:text-dark-primary">Langkah 2</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">tune</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                2. Atur Kamar, Penghuni &amp; Tagihan
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Masukkan daftar kamar, data penghuni aktif, rekening atau e-wallet penerima pada kwitansi, serta jadwal tagihan bulanan.
+              </p>
+            </article>
+
+            <article class="h-full p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-primary dark:text-dark-primary">Langkah 3</span>
+                <span class="material-symbols-outlined text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">monitoring</span>
+              </div>
+              <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">
+                3. Pantau Pembayaran, Perawatan &amp; Rekap Bulanan
+              </h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Kirim pengingat WhatsApp, catat perbaikan kamar maupun area umum, lalu ekspor rekap keuangan bulanan ke Excel atau PDF.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FAQ Section -->
+      <section id="faq" class="kosly-sec sec-base py-section-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-4xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Pertanyaan yang sering diajukan
+            </h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Informasi lengkap mengenai masa percobaan gratis, metode pembayaran Midtrans, pengelolaan data, dan peningkatan paket.
+            </p>
+          </div>
+
+          <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="flex flex-col gap-gutter-md">
+            <details class="group rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg" open>
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                <span data-design-text-token="title-md">Bagaimana cara kerja Trial Gratis 7 Hari di Kosly?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant mt-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Setelah mendaftar di app.kosly.web.id/daftar, akun Anda langsung mendapatkan akses penuh selama 7 hari untuk 1 properti (maksimal 40 kamar) tanpa perlu memasukkan kartu kredit. Anda dapat mencoba seluruh fitur mulai dari manajemen kamar hingga ekspor laporan.
+                </p>
+              </div>
+            </details>
+
+            <details class="group rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                <span data-design-text-token="title-md">Metode pembayaran apa saja yang didukung melalui Midtrans?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant mt-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Pembayaran langganan Paket Bulanan (Rp79.000/bulan) maupun Paket Tahunan (Rp750.000/tahun) diproses aman melalui Midtrans Snap yang mendukung QRIS, Virtual Account Bank (BCA, Mandiri, BNI, BRI, Permata, dan lainnya), serta E-Wallet (GoPay, ShopeePay, OVO, DANA).
+                </p>
+              </div>
+            </details>
+
+            <details class="group rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                <span data-design-text-token="title-md">Bagaimana pengelolaan dan keamanan data kos saya?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant mt-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Data kamar, penghuni, tagihan, dan catatan perawatan tersimpan terpusat di akun Anda dengan pengaturan akses multi-user untuk pemilik dan admin/penjaga kos. Anda juga dapat mengekspor rekap keuangan ke Excel dan PDF kapan saja sebagai arsip pribadi.
+                </p>
+              </div>
+            </details>
+
+            <details class="group rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg">
+              <summary class="flex items-center justify-between gap-gutter-md cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                <span data-design-text-token="title-md">Bagaimana cara upgrade dari Trial ke Paket Bulanan atau Tahunan?</span>
+                <span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant transition-transform duration-state-change group-open:rotate-180" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant mt-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                  Kapan saja selama atau setelah masa trial berakhir, Anda dapat memilih Paket Bulanan atau Paket Tahunan langsung dari menu langganan di app.kosly.web.id. Seluruh data yang sudah Anda input selama masa trial akan tetap aman dan langsung berlanjut. Tidak ada kontrak jangka panjang yang mengikat.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 7. Footer & Business/Compliance Info -->
+    <footer id="kontak" class="kosly-sec sec-tint py-section-sm">
+      <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-xl">
+
+          <!-- Brand Summary -->
+          <div class="md:col-span-5 flex flex-col gap-gutter-md">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODQgNTYiIGZpbGw9Im5vbmUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iTG9nbyBLb3NseSI+CiAgPCEtLSBTYWZlIHNwYWNlIG9uIGFsbCBzaWRlcyAtLT4KICA8cGF0aAogICAgZD0iTTI4IDhMMTAgMjIuM0M5IDIzLjEgOC41IDI0LjMgOC41IDI1LjZWNDNDOC41IDQ1LjIgMTAuMyA0NyAxMi41IDQ3SDQzLjVDNDUuNyA0NyA0Ny41IDQ1LjIgNDcuNSA0M1YyNS42QzQ3LjUgMjQuMyA0NyAyMy4xIDQ2IDIyLjNMMjggOFoiCiAgICBmaWxsPSIjMEY2RTU2IgogIC8+CiAgPHBhdGgKICAgIGQ9Ik0yMC41IDIyLjVWMzkuNU0yMC41IDMxLjhMMzMgMjIuNU0yNi4yIDI3LjZMMzUgMzkuNSIKICAgIHN0cm9rZT0iI0ZGRkZGRiIKICAgIHN0cm9rZS13aWR0aD0iNCIKICAgIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICAgIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgLz4KICA8dGV4dAogICAgeD0iNTkiCiAgICB5PSIzOSIKICAgIGZvbnQtZmFtaWx5PSInUGx1cyBKYWthcnRhIFNhbnMnLCBzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiCiAgICBmb250LXNpemU9IjMwIgogICAgZm9udC13ZWlnaHQ9IjgwMCIKICAgIGxldHRlci1zcGFjaW5nPSItMC44IgogID4KICAgIDx0c3BhbiBmaWxsPSIjMDQzNDJDIj5rb3M8L3RzcGFuPjx0c3BhbiBmaWxsPSIjMUQ5RTc1Ij5seTwvdHNwYW4+CiAgPC90ZXh0Pgo8L3N2Zz4K" alt="Logo Kosly" class="h-8 w-auto self-start block dark:hidden">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODQgNTYiIGZpbGw9Im5vbmUiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iTG9nbyBLb3NseSB1bnR1ayBsYXRhciBnZWxhcCI+CiAgPCEtLSBTYWZlIHNwYWNlIG9uIGFsbCBzaWRlcyAtLT4KICA8cGF0aAogICAgZD0iTTI4IDhMMTAgMjIuM0M5IDIzLjEgOC41IDI0LjMgOC41IDI1LjZWNDNDOC41IDQ1LjIgMTAuMyA0NyAxMi41IDQ3SDQzLjVDNDUuNyA0NyA0Ny41IDQ1LjIgNDcuNSA0M1YyNS42QzQ3LjUgMjQuMyA0NyAyMy4xIDQ2IDIyLjNMMjggOFoiCiAgICBmaWxsPSIjMUQ5RTc1IgogIC8+CiAgPHBhdGgKICAgIGQ9Ik0yMC41IDIyLjVWMzkuNU0yMC41IDMxLjhMMzMgMjIuNU0yNi4yIDI3LjZMMzUgMzkuNSIKICAgIHN0cm9rZT0iIzBDMTgxNSIKICAgIHN0cm9rZS13aWR0aD0iNCIKICAgIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIKICAgIHN0cm9rZS1saW5lam9pbj0icm91bmQiCiAgLz4KICA8dGV4dAogICAgeD0iNTkiCiAgICB5PSIzOSIKICAgIGZvbnQtZmFtaWx5PSInUGx1cyBKYWthcnRhIFNhbnMnLCBzeXN0ZW0tdWksIC1hcHBsZS1zeXN0ZW0sIHNhbnMtc2VyaWYiCiAgICBmb250LXNpemU9IjMwIgogICAgZm9udC13ZWlnaHQ9IjgwMCIKICAgIGxldHRlci1zcGFjaW5nPSItMC44IgogID4KICAgIDx0c3BhbiBmaWxsPSIjRTFGNUVFIj5rb3M8L3RzcGFuPjx0c3BhbiBmaWxsPSIjMUQ5RTc1Ij5seTwvdHNwYW4+CiAgPC90ZXh0Pgo8L3N2Zz4K" alt="Logo Kosly" class="h-8 w-auto self-start hidden dark:block">
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-sm">
+              Kelola kos tanpa buku catatan. Platform manajemen kos-kosan dan properti di Indonesia yang rapi, transparan, dan terintegrasi dengan app.kosly.web.id.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary">kosly.web.id</span>
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">·</span>
+              <a href="https://app.kosly.web.id" class="font-mono text-mono-md text-light-primary dark:text-dark-primary hover:underline">app.kosly.web.id</a>
+            </div>
+          </div>
+
+          <!-- Navigation & Legal Links -->
+          <div class="md:col-span-3 flex flex-col gap-gutter-md">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Navigasi &amp; Ketentuan</h3>
+            <ul class="flex flex-col gap-gutter-sm">
+              <li><a href="#fitur" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Fitur</a></li>
+              <li><a href="#harga" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Harga</a></li>
+              <li><a href="#faq" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">FAQ</a></li>
+              <li><a href="https://kosly.web.id/syarat-ketentuan" data-modal-open="terms" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Syarat &amp; Ketentuan</a></li>
+              <li><a href="https://kosly.web.id/kebijakan-privasi" data-modal-open="privacy" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Kebijakan Privasi</a></li>
+            </ul>
+          </div>
+
+          <!-- Business & Contact Details -->
+          <div class="md:col-span-4 flex flex-col gap-gutter-md">
+            <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Informasi Usaha &amp; Kontak</h3>
+            <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">badge</span>
+                <span>Dikelola oleh Navid</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">location_on</span>
+                <span>Kota Bandung, Jawa Barat</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">mail</span>
+                <a href="mailto:muhammadnavidalifian07@gmail.com" class="hover:text-light-primary dark:hover:text-dark-primary break-all">muhammadnavidalifian07@gmail.com</a><button type="button" data-copy="muhammadnavidalifian07@gmail.com" aria-label="Salin" class="ml-gutter-xs inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span></button>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <i class="fa-brands fa-whatsapp text-title-md text-[#25D366] shrink-0" aria-hidden="true"></i>
+                <a href="https://wa.me/62896744044681" class="hover:text-light-primary dark:hover:text-dark-primary tabular-nums">WhatsApp: 0896740446681</a><button type="button" data-copy="0895377259738" aria-label="Salin" class="ml-gutter-xs inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary shrink-0"><span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span></button>
+              </li>
+              <li class="flex items-center gap-gutter-sm">
+                <i class="fa-brands fa-instagram text-title-md text-[#E4405F] shrink-0" aria-hidden="true"></i>
+                <a href="https://instagram.com/kosly.id" target="_blank" rel="noopener" class="hover:text-light-primary dark:hover:text-dark-primary">Instagram: @kosly.id</a>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div class="pt-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            © 2026 Kosly (kosly.web.id). Dikelola oleh Navid, Kota Bandung.
+          </p>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Pembayaran diproses aman melalui Midtrans.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  
+  <div id="modal-terms" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-terms-t" hidden>
+    <div class="modal-overlay" data-modal-close></div>
+    <div class="modal-box bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex items-center justify-between gap-gutter-md p-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <h2 id="modal-terms-t" class="font-title text-title-lg">Syarat &amp; Ketentuan</h2>
+        <button type="button" data-modal-close aria-label="Tutup" class="inline-flex items-center justify-center w-10 h-10 rounded"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      </div>
+      <div class="legal p-gutter-lg font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><h3>1. Layanan</h3><p>Kosly (kosly.web.id) adalah platform web manajemen kos-kosan yang diakses melalui app.kosly.web.id, mencakup pengelolaan kamar dan penghuni, tagihan dan kwitansi digital, pengingat WhatsApp, catatan perawatan, serta rekap keuangan. Layanan dikelola oleh Navid, Kota Bandung, Jawa Barat.</p><h3>2. Akun dan penggunaan</h3><p>Pengguna wajib memberi data yang benar, menjaga kerahasiaan akun, dan bertanggung jawab atas data penghuni serta transaksi yang dimasukkan. Layanan tidak boleh dipakai untuk tujuan melanggar hukum.</p><h3>3. Trial gratis</h3><p>Pengguna baru mendapat Trial 7 Hari Gratis untuk 1 properti (maksimal 40 kamar) tanpa kartu kredit. Setelah trial berakhir, fitur tulis dibatasi sampai pengguna memilih paket berbayar.</p><h3>4. Paket dan pembayaran</h3><p>Paket Bulanan Rp79.000 per bulan dan Paket Tahunan Rp750.000 per tahun, masing-masing untuk 1 properti hingga 40 kamar. Pembayaran diproses melalui Midtrans Snap (QRIS, Virtual Account Bank, E-Wallet). Paket aktif setelah pembayaran terkonfirmasi.</p><h3>5. Pembatalan</h3><p>Tidak ada kontrak jangka panjang. Pengguna dapat berhenti berlangganan kapan saja dengan tidak memperpanjang paket; akses tetap berlaku sampai akhir periode yang sudah dibayar.</p><h3>6. Kebijakan pengembalian dana</h3><p>Karena tersedia trial gratis, pembayaran yang telah berhasil pada dasarnya tidak dapat dikembalikan. Pengecualian: pembayaran ganda atau kegagalan teknis dari sistem kami. Ajukan dalam 7 hari sejak pembayaran melalui email atau WhatsApp di bagian Kontak; pengembalian diproses dalam 14 hari kerja ke kanal pembayaran asal.</p><h3>7. Data dan ekspor</h3><p>Data milik pengguna. Pengguna dapat mengekspor rekap dalam format Excel atau PDF kapan saja.</p><h3>8. Batasan tanggung jawab</h3><p>Layanan disediakan sebagaimana adanya. Kami berupaya menjaga ketersediaan namun tidak menjamin bebas gangguan, dan tidak bertanggung jawab atas kerugian tidak langsung akibat penggunaan layanan.</p><h3>9. Perubahan dan hukum</h3><p>Ketentuan dapat diperbarui dengan pemberitahuan di situs. Ketentuan ini tunduk pada hukum Republik Indonesia. Pertanyaan: muhammadnavidalifian07@gmail.com atau WhatsApp 089674044681.</p></div>
+    </div>
+  </div>
+  <div id="modal-privacy" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-privacy-t" hidden>
+    <div class="modal-overlay" data-modal-close></div>
+    <div class="modal-box bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex items-center justify-between gap-gutter-md p-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <h2 id="modal-privacy-t" class="font-title text-title-lg">Kebijakan Privasi</h2>
+        <button type="button" data-modal-close aria-label="Tutup" class="inline-flex items-center justify-center w-10 h-10 rounded"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+      </div>
+      <div class="legal p-gutter-lg font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><h3>1. Data yang kami kumpulkan</h3><p>Data akun (nama, email, nomor WhatsApp) dan data operasional yang Anda masukkan: kamar, penghuni (nama, kontak, tanggal masuk, kontak darurat), tagihan, perawatan, serta pengaturan rekening atau e-wallet untuk kwitansi.</p><h3>2. Tujuan penggunaan</h3><p>Menyediakan dan mengamankan layanan, membuat tagihan dan kwitansi, mengirim pengingat, memproses langganan, dan memberi dukungan.</p><h3>3. Pemrosesan pembayaran</h3><p>Pembayaran langganan diproses oleh Midtrans. Kami tidak menyimpan nomor kartu atau kredensial e-wallet Anda.</p><h3>4. Data penghuni</h3><p>Pemilik kos bertanggung jawab memiliki dasar yang sah untuk memasukkan data penghuni, dan Kosly memprosesnya hanya untuk menjalankan layanan bagi pemilik kos.</p><h3>5. Berbagi data</h3><p>Kami tidak menjual data pribadi. Data dibagikan hanya kepada penyedia layanan yang diperlukan (misalnya Midtrans dan infrastruktur hosting) atau bila diwajibkan hukum.</p><h3>6. Penyimpanan dan keamanan</h3><p>Data disimpan selama akun aktif dan dihapus atau dianonimkan atas permintaan wajar, kecuali yang wajib disimpan menurut hukum. Kami menerapkan kontrol akses dan koneksi terenkripsi.</p><h3>7. Hak Anda</h3><p>Sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi, Anda berhak mengakses, memperbaiki, dan meminta penghapusan data pribadi Anda.</p><h3>8. Kontak</h3><p>Dikelola oleh Navid, Kota Bandung. Email muhammadnavidalifian07@gmail.com atau WhatsApp 0895377259738.</p></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite">Tersalin</div>
+</body></html>
