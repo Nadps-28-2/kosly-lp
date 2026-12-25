@@ -118,7 +118,12 @@ function mdToHtml(markdown, articleLinks = false) {
         quote.push(lines[i].replace(/^>\s?/, '').trim());
         i++;
       }
-      output.push(`<blockquote class="blog-blockquote"><p>${inlineMarkdown(quote.join(' '), articleLinks)}</p></blockquote>`);
+      const quoteText = quote.join(' ');
+      if (/^\*\*Unduh template:\*\*/.test(quoteText)) {
+        output.push(`<aside class="blog-callout blog-download">${inlineMarkdown(quoteText, articleLinks)}</aside>`);
+      } else {
+        output.push(`<blockquote class="blog-blockquote"><p>${inlineMarkdown(quoteText, articleLinks)}</p></blockquote>`);
+      }
       continue;
     }
 
