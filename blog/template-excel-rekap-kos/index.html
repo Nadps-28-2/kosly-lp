@@ -95,7 +95,7 @@
               <header class="editorial-header">
                 <span class="blog-category">Template &amp; Pembukuan</span>
                 <h1>Template Excel Rekap Keuangan Kos Gratis (Siap Pakai + Rumus Otomatis)</h1>
-                <div class="editorial-meta"><time datetime="2026-12-25">2026-12-25</time><span>5 menit baca</span><button type="button" data-copy-link><span class="material-symbols-outlined" aria-hidden="true" data-copy-icon>content_copy</span><span data-copy-text>Salin tautan</span></button></div>
+                <div class="editorial-meta"><time datetime="2026-12-25">2026-12-25</time><span>9 menit baca</span><button type="button" data-copy-link><span class="material-symbols-outlined" aria-hidden="true" data-copy-icon>content_copy</span><span data-copy-text>Salin tautan</span></button></div>
                 <div class="editorial-tldr"><strong>Ringkasan</strong><p>Download template Excel rekap kos gratis dengan rumus otomatis untuk pembukuan kos bulanan, status tagihan, pemasukan, pengeluaran, dan laba 1–40 kamar.</p></div>
               </header>
               <div class="blog-prose"><p>Template Excel rekap kos membantu pemilik atau pengelola kos mencatat penghuni, tagihan, pemasukan, dan pengeluaran dalam satu file yang mudah ditinjau. Untuk kos berukuran 1–40 kamar, format yang rapi bisa mempersingkat tutup buku bulanan sekaligus meminimalkan kesalahan pencatatan. Gunakan template ini sebagai pembukuan awal, lalu evaluasi apakah spreadsheet masih cukup seiring bertambahnya penghuni dan kebutuhan operasional.</p>
@@ -107,6 +107,9 @@
 <p>Sesuaikan nama sheet dan rentang sel dengan template yang diunduh. Contoh berikut dapat ditempel pada baris data yang sama.</p>
 <div class="blog-table-wrap"><table><thead><tr><th>Fungsi</th><th>Contoh rumus</th><th>Kegunaan</th></tr></thead><tbody><tr><td>INDEX/MATCH</td><td>`=INDEX(Kamar_Penghuni!$C:$C,MATCH(A2,Kamar_Penghuni!$A:$A,0))`</td><td>Mengambil nama penghuni berdasarkan nomor kamar pada kolom A.</td></tr><tr><td>SUM</td><td>`=SUM(Tagihan_Pemasukan!$D:$D)`</td><td>Menjumlahkan pemasukan atau tagihan pada kolom D.</td></tr><tr><td>SUMIFS</td><td>`=SUMIFS(Tagihan_Pemasukan!$D:$D,Tagihan_Pemasukan!$A:$A,A2)`</td><td>Menjumlahkan pembayaran untuk periode atau kamar tertentu.</td></tr><tr><td>COUNTIF</td><td>`=COUNTIF(Tagihan_Pemasukan!$F:$F,&quot;Belum Lunas&quot;)`</td><td>Menghitung jumlah tagihan dengan status tertentu.</td></tr><tr><td>IF</td><td>`=IF(C2&lt;=0,&quot;Belum Lunas&quot;,IF(C2&lt;D2,&quot;Sebagian&quot;,&quot;Lunas&quot;))`</td><td>Menentukan status Lunas, Sebagian, atau Belum Lunas dari pembayaran dan tagihan.</td></tr></tbody></table></div>
 <p>Contoh status di atas membandingkan pembayaran di C2 dengan tagihan di D2. Jika format template memakai kolom berbeda, ubah referensi sel dan jangan menyalin rumus secara utuh tanpa menyesuaikan header.</p>
+<h3 id="troubleshooting-rumus-excel">Troubleshooting Rumus Excel<a class="heading-anchor" href="#troubleshooting-rumus-excel" aria-label="Tautan ke Troubleshooting Rumus Excel">#</a></h3>
+<div class="blog-table-wrap"><table><thead><tr><th>Masalah</th><th>Kemungkinan penyebab</th><th>Cara memeriksa/menangani</th></tr></thead><tbody><tr><td>#REF!</td><td>Referensi sheet atau kolom dihapus/diubah, rumus menyalin kolom yang sudah dipindahkan, atau rentang tidak valid.</td><td>Tekan Ctrl+Z untuk memulihkan perubahan terakhir, pastikan nama sheet dan header masih sama, lalu gunakan pemilih range Excel alih-alih mengetik referensi manual.</td></tr><tr><td>#N/A</td><td>INDEX/MATCH tidak menemukan nilai kunci, nomor kamar ada spasi tersembunyi, atau tipe data berbeda (teks vs angka).</td><td>Samakan format nomor kamar, hilangkan spasi, coba TRIM/CLEAN, dan pastikan kunci pencarian ada pada rentang pencarian.</td></tr><tr><td>#VALUE!</td><td>Data teks digunakan dalam operasi angka, argumen rumus tidak sesuai, atau rentang memiliki tipe campuran.</td><td>Pastikan tarif/pembayaran berupa angka, ubah angka bertipe teks menjadi numeric, serta cocokkan jumlah baris/argumen rumus.</td></tr><tr><td>Salah format tanggal</td><td>Tanggal terbaca sebagai teks, pemisah/locale berbeda, atau periode ditulis memakai format tidak konsisten.</td><td>Gunakan format Date pada sel, konsistenkan tanggal sebagai nilai Excel, dan hindari mengetik periode campuran seperti “Jan/2026” di kolom yang seharusnya tanggal.</td></tr></tbody></table></div>
+<p>Untuk pemeriksaan cepat, aktifkan <strong>Show Formulas</strong> atau pilih sel bermasalah lalu lihat baris rumus. Jangan menutup error dengan mengosongkan sel sumber karena hasil laporan bisa terlihat benar sementara data mentah hilang.</p>
 <h3 id="checklist-validasi-rumus-sebelum-tutup-buku">Checklist Validasi Rumus Sebelum Tutup Buku<a class="heading-anchor" href="#checklist-validasi-rumus-sebelum-tutup-buku" aria-label="Tautan ke Checklist Validasi Rumus Sebelum Tutup Buku">#</a></h3>
 <ul><li>Pastikan setiap nomor kamar hanya muncul satu kali pada sheet master penghuni, kecuali desain template sengaja menyimpan riwayat okupansi.</li><li>Bandingkan jumlah baris tagihan dengan jumlah kamar terisi pada periode yang sama.</li><li>Periksa format sel sebagai angka, bukan teks, terutama untuk kolom tarif dan pembayaran yang disalin dari aplikasi bank.</li><li>Filter status Belum Lunas dan Sebagian untuk memastikan nominal tunggakan dapat ditelusuri ke penghuni.</li><li>Cocokkan total Ringkasan dengan jumlah baris pada Tagihan_Pemasukan dan Pengeluaran_Laba; selisih kecil dapat berasal dari filter atau baris subtotal.</li><li>Simpan salinan file sebelum mengganti periode agar arsip bulan sebelumnya tidak tertimpa.</li></ul>
 <h2 id="cara-rekap-kos-bulanan-langkah-demi-langkah">Cara Rekap Kos Bulanan: Langkah demi Langkah<a class="heading-anchor" href="#cara-rekap-kos-bulanan-langkah-demi-langkah" aria-label="Tautan ke Cara Rekap Kos Bulanan: Langkah demi Langkah">#</a></h2>
@@ -114,6 +117,16 @@
 <h3 id="kesalahan-umum-yang-perlu-dihindari">Kesalahan Umum yang Perlu Dihindari<a class="heading-anchor" href="#kesalahan-umum-yang-perlu-dihindari" aria-label="Tautan ke Kesalahan Umum yang Perlu Dihindari">#</a></h3>
 <p>Kesalahan paling sering pada spreadsheet rekap kos adalah mengubah urutan kolom master setelah rumus dibuat, menempel angka sebagai teks, dan mencatat pembayaran pada baris kamar yang salah. Hindari menggabungkan dua periode dalam satu baris: setiap tagihan periode sebaiknya punya identitas bulan/tahun yang jelas. Jika satu penghuni membayar cicil, catat tiap pembayaran pada baris atau entri terpisah sesuai desain template, lalu pastikan rumus status membaca total pembayaran kumulatif.</p>
 <p>Saat menyelesaikan bulan, buat satu daftar pengecekan singkat: kamar terisi, tagihan seharusnya, pembayaran tercatat, tunggakan, pengeluaran bukti ada, dan laba masuk akal. Proses ini lebih penting daripada tampilan spreadsheet yang kompleks. Format sederhana yang diperiksa rutin biasanya lebih aman daripada banyak rumus yang sulit ditelusuri.</p>
+<h2 id="kasus-khusus-yang-sering-terjadi">Kasus Khusus yang Sering Terjadi<a class="heading-anchor" href="#kasus-khusus-yang-sering-terjadi" aria-label="Tautan ke Kasus Khusus yang Sering Terjadi">#</a></h2>
+<h3 id="sewa-tahunan-atau-semesteran">Sewa Tahunan atau Semesteran<a class="heading-anchor" href="#sewa-tahunan-atau-semesteran" aria-label="Tautan ke Sewa Tahunan atau Semesteran">#</a></h3>
+<p>Untuk kontrak tahunan atau semesteran, pisahkan nominal kontrak, periode tagihan, dan tanggal jatuh tempo. Tagihan bulanan pada laporan dapat dibuat sebagai alokasi pendapatan atau kewajiban yang jatuh tempo—pilih satu metode dan gunakan konsisten agar tidak double count. Misalnya, pembayaran semesteran Rp3.000.000 pada 1 Januari dapat dicatat sebagai pembayaran awal dan dialokasikan ke enam periode dalam laporan operasional, bukan langsung dianggap pemasukan enam kali.</p>
+<p>Sediakan kolom jenis kontrak, tanggal mulai, tanggal akhir, dan nilai kontrak. Untuk Ringkasan bulanan, rumus sebaiknya menghitung penerimaan kas pada periode yang terjadi dan menampilkan status kewajiban terpisah sesuai kebutuhan laporan.</p>
+<h3 id="biaya-listriktoken">Biaya Listrik/Token<a class="heading-anchor" href="#biaya-listriktoken" aria-label="Tautan ke Biaya Listrik/Token">#</a></h3>
+<p>Catat pembelian token atau pembayaran listrik kamar dalam kategori yang jelas: listrik bersama, token penghuni, atau dibebankan ke penghuni tertentu. Jangan mencampurkan beban pusat dan pemasukan kembali dari penghuni dalam satu baris karena laba akan sulit ditelusuri.</p>
+<p>Jika kos memakai pengukuran per kamar, catat meter awal dan akhir, tarif per unit, serta total biaya pada sheet pengeluaran. Jika meteran bersama, tentukan pembagian yang transparan—misalnya proporsional kamar terisi atau tarif tetap—dan catat asumsi pembagian agar dapat diaudit.</p>
+<h3 id="penghuni-keluar-di-tengah-bulan">Penghuni Keluar di Tengah Bulan<a class="heading-anchor" href="#penghuni-keluar-di-tengah-bulan" aria-label="Tautan ke Penghuni Keluar di Tengah Bulan">#</a></h3>
+<p>Buat entri tanggal keluar dan status kamar kosong pada sheet master. Hitung tagihan prorata hanya jika kebijakan kos memang memproses refund atau kewajiban harian. Tulis nominal tagihan normal, jumlah pembagian hari, hari dihitung, jumlah prorata, dan keterangan refund/potongan agar nilainya tidak tersembunyi dalam rumus.</p>
+<p>Hindari mengubah riwayat penghuni lama menjadi nama penghuni baru pada baris yang sama. Pertahankan riwayat dengan baris periode atau ID kontrak unik. Dengan begitu, pembayaran dan tunggakan bulan lalu tetap dapat ditelusuri setelah kamar ditempati kembali.</p>
 <h2 id="excel-atau-aplikasi-kos-mana-yang-lebih-tepat">Excel atau Aplikasi Kos: Mana yang Lebih Tepat?<a class="heading-anchor" href="#excel-atau-aplikasi-kos-mana-yang-lebih-tepat" aria-label="Tautan ke Excel atau Aplikasi Kos: Mana yang Lebih Tepat?">#</a></h2>
 <p>Excel cukup praktis jika jumlah kamar masih mudah dikelola, pembaruan dilakukan oleh satu atau dua orang, dan prosesnya tidak memerlukan kolaborasi dari banyak perangkat.</p>
 <div class="blog-table-wrap"><table><thead><tr><th>Kondisi</th><th>Excel dapat cukup</th><th>Pertimbangkan aplikasi kos</th></tr></thead><tbody><tr><td>Akses</td><td>Pembaruan utama dilakukan lewat komputer.</td><td>Pemilik atau penjaga perlu mengakses data dari HP atau lokasi berbeda.</td></tr><tr><td>Kwitansi</td><td>Kwitansi dibuat manual atau dari template terpisah.</td><td>Kwitansi digital perlu dibuat dan dibagikan konsisten.</td></tr><tr><td>Pengingat tagihan</td><td>Pengingat dibuat manual dari daftar tunggakan.</td><td>Pengingat tagihan perlu dijadwalkan dan dikirim teratur.</td></tr><tr><td>Risiko rumus</td><td>Jumlah kamar terbatas dan rumus rutin diperiksa.</td><td>Data tumbuh, sheet membengkak, atau perubahan rumus berisiko salah hitung.</td></tr></tbody></table></div>
@@ -127,9 +140,19 @@
 <p>Ya, rumus IF dapat membandingkan nominal tagihan dan pembayaran. Pastikan sel pembayaran tidak bernilai teks dan format mata uang konsisten.</p>
 <h3 id="kapan-sebaiknya-pindah-dari-excel-ke-aplikasi-kos">Kapan sebaiknya pindah dari Excel ke aplikasi kos?<a class="heading-anchor" href="#kapan-sebaiknya-pindah-dari-excel-ke-aplikasi-kos" aria-label="Tautan ke Kapan sebaiknya pindah dari Excel ke aplikasi kos?">#</a></h3>
 <p>Pindah ketika pembukuan perlu diakses dari beberapa perangkat, pengingat tagihan dan kwitansi perlu terotomasi, atau risiko salah rumus dan duplikasi data mulai mengganggu tutup buku.</p>
+<h3 id="bisakah-template-dipakai-untuk-beberapa-bulan">Bisakah template dipakai untuk beberapa bulan?<a class="heading-anchor" href="#bisakah-template-dipakai-untuk-beberapa-bulan" aria-label="Tautan ke Bisakah template dipakai untuk beberapa bulan?">#</a></h3>
+<p>Bisanya, tetapi arsip bulanan lebih aman bila disimpan sebagai salinan file per periode. Gunakan satu sheet master untuk daftar kamar/penghuni dan sheet transaksi untuk periode tertentu, atau buat file bulanan dengan nama konsisten agar audit trail tidak bercampur.</p>
+<h3 id="apakah-rumus-cocok-untuk-mata-uang-dan-format-indonesia">Apakah rumus cocok untuk mata uang dan format Indonesia?<a class="heading-anchor" href="#apakah-rumus-cocok-untuk-mata-uang-dan-format-indonesia" aria-label="Tautan ke Apakah rumus cocok untuk mata uang dan format Indonesia?">#</a></h3>
+<p>Rumus Excel umumnya bekerja lintas locale, tetapi pemisah argumen bisa berubah menjadi titik koma atau format mata uang perlu disesuaikan. Pastikan angka tanpa simbol mata uang masuk ke sel numerik dan format tampilan rupiah diterapkan pada sel, bukan diketik sebagai teks.</p>
+<h3 id="bagaimana-jika-penghuni-membayar-lewat-cicilan">Bagaimana jika penghuni membayar lewat cicilan?<a class="heading-anchor" href="#bagaimana-jika-penghuni-membayar-lewat-cicilan" aria-label="Tautan ke Bagaimana jika penghuni membayar lewat cicilan?">#</a></h3>
+<p>Catat setiap transaksi cicilan pada baris pembayaran atau kolom kumulatif yang jelas. Status Sebagian sebaiknya dihitung dari total pembayaran dalam periode dibandingkan tagihan periode, bukan dari jumlah baris transfer.</p>
+<h3 id="apakah-template-bisa-dipakai-oleh-penjaga-kos">Apakah template bisa dipakai oleh penjaga kos?<a class="heading-anchor" href="#apakah-template-bisa-dipakai-oleh-penjaga-kos" aria-label="Tautan ke Apakah template bisa dipakai oleh penjaga kos?">#</a></h3>
+<p>Bisa jika hak edit dibatasi dan satu orang bertanggung jawab menyetujui tutup buku. Untuk kolaborasi, buat folder arsip dan kontrol versi; hindari mengirim file utama ke banyak orang lewat nama yang sama untuk mencegah versi lama menimpa data terbaru.</p>
+<h2 id="checklist-tutup-buku-akhir-bulan">Checklist Tutup Buku Akhir Bulan<a class="heading-anchor" href="#checklist-tutup-buku-akhir-bulan" aria-label="Tautan ke Checklist Tutup Buku Akhir Bulan">#</a></h2>
+<ul><li>Semua kamar terisi dan kosong telah diperbarui beserta penghuni aktif.</li><li>Tagihan periode cocok dengan tarif, kontrak, diskon, dan prorata yang berlaku.</li><li>Pemasukan bank/tunai dicocokkan ke bukti atau mutasi dan ditandai dengan tanggal serta penghuni.</li><li>Pengeluaran memiliki bukti, kategori, dan pemasukan kembali listrik/token sudah dipisahkan dari biaya operasional.</li><li>Ringkasan laba, tunggakan, status pembayaran, dan selisih kas ditinjau serta file disimpan sebagai arsip bulan tersebut.</li></ul>
 <h2 id="baca-juga">Baca Juga<a class="heading-anchor" href="#baca-juga" aria-label="Tautan ke Baca Juga">#</a></h2>
 <ul><li><a href="../cara-rekap-kos/index.html">Cara Rekap Keuangan Kos Bulanan Tanpa Buku Catatan</a></li><li><a href="../panduan-mengelola-kos-1-40-kamar/index.html">Panduan Lengkap Mengelola Kos 1–40 Kamar</a></li></ul>
-<p>Butuh alur yang lebih otomatis tanpa mengelola rumus spreadsheet? <strong>Kosly</strong> menyediakan trial 7 hari gratis untuk mencoba pengelolaan kamar, penghuni, tagihan, dan rekap keuangan. Paket Bulanan Rp79.000 (coret Rp99.000) dan Paket Tahunan Rp750.000 (coret Rp948.000) tersedia untuk 1 properti hingga 40 kamar.</p></div>
+<p>Butuh alur yang lebih otomatis tanpa mengelola rumus spreadsheet? <strong>Kosly</strong> menyediakan Trial 7 Hari Gratis untuk mencoba pengelolaan kamar, penghuni, tagihan, dan rekap keuangan. Paket Bulanan Rp79.000 (coret Rp99.000) dan Paket Tahunan Rp750.000 (coret Rp948.000) tersedia untuk 1 properti hingga 40 kamar.</p></div>
             </div>
             <nav class="article-pagination" aria-label="Navigasi artikel">
               <a href="../panduan-mengelola-kos-1-40-kamar/index.html"><small>Sebelumnya</small><strong>Panduan Lengkap Mengelola Kos 1–40 Kamar: Tagihan, Rekap Keuangan, dan Perawatan</strong></a>
@@ -148,15 +171,25 @@
           <aside class="editorial-sidebar">
             <section class="sidebar-card"><h2>Daftar Isi</h2><nav class="toc"><a class="" href="#isi-template-excel-rekap-kos">Isi Template Excel Rekap Kos</a>
 <a class="" href="#rumus-excel-yang-siap-pakai">Rumus Excel yang Siap Pakai</a>
+<a class="toc-h3" href="#troubleshooting-rumus-excel">Troubleshooting Rumus Excel</a>
 <a class="toc-h3" href="#checklist-validasi-rumus-sebelum-tutup-buku">Checklist Validasi Rumus Sebelum Tutup Buku</a>
 <a class="" href="#cara-rekap-kos-bulanan-langkah-demi-langkah">Cara Rekap Kos Bulanan: Langkah demi Langkah</a>
 <a class="toc-h3" href="#kesalahan-umum-yang-perlu-dihindari">Kesalahan Umum yang Perlu Dihindari</a>
+<a class="" href="#kasus-khusus-yang-sering-terjadi">Kasus Khusus yang Sering Terjadi</a>
+<a class="toc-h3" href="#sewa-tahunan-atau-semesteran">Sewa Tahunan atau Semesteran</a>
+<a class="toc-h3" href="#biaya-listriktoken">Biaya Listrik/Token</a>
+<a class="toc-h3" href="#penghuni-keluar-di-tengah-bulan">Penghuni Keluar di Tengah Bulan</a>
 <a class="" href="#excel-atau-aplikasi-kos-mana-yang-lebih-tepat">Excel atau Aplikasi Kos: Mana yang Lebih Tepat?</a>
 <a class="" href="#faq-singkat">FAQ Singkat</a>
 <a class="toc-h3" href="#apakah-template-excel-ini-gratis">Apakah template Excel ini gratis?</a>
 <a class="toc-h3" href="#berapa-jumlah-kamar-yang-cocok-untuk-template-ini">Berapa jumlah kamar yang cocok untuk template ini?</a>
 <a class="toc-h3" href="#apakah-rumus-mendukung-status-lunas-sebagian-dan-belum-lunas">Apakah rumus mendukung status Lunas, Sebagian, dan Belum Lunas?</a>
 <a class="toc-h3" href="#kapan-sebaiknya-pindah-dari-excel-ke-aplikasi-kos">Kapan sebaiknya pindah dari Excel ke aplikasi kos?</a>
+<a class="toc-h3" href="#bisakah-template-dipakai-untuk-beberapa-bulan">Bisakah template dipakai untuk beberapa bulan?</a>
+<a class="toc-h3" href="#apakah-rumus-cocok-untuk-mata-uang-dan-format-indonesia">Apakah rumus cocok untuk mata uang dan format Indonesia?</a>
+<a class="toc-h3" href="#bagaimana-jika-penghuni-membayar-lewat-cicilan">Bagaimana jika penghuni membayar lewat cicilan?</a>
+<a class="toc-h3" href="#apakah-template-bisa-dipakai-oleh-penjaga-kos">Apakah template bisa dipakai oleh penjaga kos?</a>
+<a class="" href="#checklist-tutup-buku-akhir-bulan">Checklist Tutup Buku Akhir Bulan</a>
 <a class="" href="#baca-juga">Baca Juga</a></nav></section>
             <section class="sidebar-card"><h2>Artikel Terkait</h2><a class="related-link" href="../panduan-mengelola-kos-1-40-kamar/index.html"><strong>Panduan Lengkap Mengelola Kos 1–40 Kamar: Tagihan, Rekap Keuangan, dan Perawatan</strong><span>4 menit baca</span></a><a class="related-link" href="../cara-rekap-kos/index.html"><strong>Cara Rekap Keuangan Kos Bulanan Tanpa Buku Catatan</strong><span>1 menit baca</span></a></section>
             <section class="sidebar-card sidebar-plan">
@@ -208,11 +241,7 @@
             <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
               <li class="flex items-center gap-gutter-sm">
                 <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">badge</span>
-                <span>Dikelola oleh Navid</span>
-              </li>
-              <li class="flex items-center gap-gutter-sm">
-                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">location_on</span>
-                <span>Kota Bandung, Jawa Barat</span>
+                <a href="https://instagram.com/notn4vd" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary dark:hover:text-dark-primary">Navid</a>
               </li>
               <li class="flex items-center gap-gutter-sm">
                 <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">mail</span>
@@ -233,7 +262,7 @@
 
         <div class="pt-gutter-lg border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm">
           <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
-            © 2026 Kosly (kosly.web.id). Dikelola oleh Navid, Kota Bandung.
+            © 2026 Kosly (kosly.web.id). All Rights Reserved.
           </p>
           <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
             Pembayaran diproses aman melalui Midtrans.
