@@ -133,12 +133,12 @@ html.dark .sec-surface:not(#fitur) { background-color: #0C1310; }
 html.dark .site-header.is-scrolled { background: rgba(7, 11, 9, .86); box-shadow: 0 1px 0 var(--line), 0 8px 24px rgba(0, 0, 0, .35); }
 
 /* Hero: 3 layer murni CSS (dot matrix + spotlight + ambient di belakang kartu) */
-.hero-bg { position: relative; overflow: hidden; background: linear-gradient(135deg, #F9FAF9 0%, #EEF7F2 55%, #F8FBFA 100%); }
+.hero-bg { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(135deg, #F9FAF9 0%, #EEF7F2 55%, #F8FBFA 100%); }
 html.dark .hero-bg { background: linear-gradient(135deg, #070B09 0%, #0B1712 55%, #070B09 100%); }
-.hero-vanta { position: absolute; inset: 0; z-index: 0; opacity: .72; pointer-events: none; }
+.hero-vanta { position: absolute; inset: 0; z-index: 0; opacity: 1; pointer-events: none; }
 .hero-vanta canvas { width: 100% !important; height: 100% !important; }
-.hero-vanta-overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(249,250,249,.36), rgba(249,250,249,.72)); }
-html.dark .hero-vanta-overlay { background: linear-gradient(180deg, rgba(7,11,9,.34), rgba(7,11,9,.78)); }
+.hero-vanta-overlay { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(249,250,249,.18), rgba(249,250,249,.48)); }
+html.dark .hero-vanta-overlay { background: linear-gradient(180deg, rgba(7,11,9,.18), rgba(7,11,9,.52)); }
 .hero-bg > .max-w-7xl { position: relative; z-index: 2; }
 .hero-bg.vanta-fallback { background: radial-gradient(circle at 18% 20%, rgba(25,135,100,.18), transparent 32%), linear-gradient(135deg, #F9FAF9 0%, #EEF7F2 55%, #F8FBFA 100%); }
 html.dark .hero-bg.vanta-fallback { background: radial-gradient(circle at 18% 20%, rgba(25,135,100,.22), transparent 32%), linear-gradient(135deg, #070B09 0%, #0B1712 55%, #070B09 100%); }

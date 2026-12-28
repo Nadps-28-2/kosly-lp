@@ -19,6 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
     btn.addEventListener('click', function () {
       var dark = root.classList.toggle('dark');
       try { localStorage.setItem('kosly-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      document.dispatchEvent(new CustomEvent('kosly-theme-change'));
     });
   });
 
@@ -143,6 +144,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     var mobile = window.matchMedia('(max-width: 767px)');
     var effect = null;
+    var videoPlaying = false;
 
     function hasWebGL() {
       try {
@@ -185,7 +187,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function syncEffect() {
-      if (reduceMotion.matches || mobile.matches || document.visibilityState !== 'visible') {
+      if (reduceMotion.matches || mobile.matches || document.visibilityState !== 'visible' || videoPlaying) {
         destroyEffect();
         hero.classList.add('vanta-fallback');
       } else {
@@ -197,6 +199,14 @@ document.addEventListener('DOMContentLoaded', function () {
     document.addEventListener('visibilitychange', syncEffect);
     mobile.addEventListener('change', syncEffect);
     reduceMotion.addEventListener('change', syncEffect);
+    document.addEventListener('kosly:video-state', function (event) {
+      videoPlaying = !!(event.detail && event.detail.playing);
+      syncEffect();
+    });
+    document.addEventListener('kosly-theme-change', function () {
+      destroyEffect();
+      syncEffect();
+    });
     syncEffect();
   })();
 
@@ -205,12 +215,22 @@ document.addEventListener('DOMContentLoaded', function () {
     var video = $('#kosly-walkthrough');
     if (!video || !window.videojs) return;
     var player = window.videojs(video, { preload: 'none', fluid: true, responsive: true });
+    player.on('play', function () { document.dispatchEvent(new CustomEvent('kosly:video-state', { detail: { playing: true } })); });
+    player.on('pause', function () { document.dispatchEvent(new CustomEvent('kosly:video-state', { detail: { playing: false } })); });
+    player.on('ended', function () { document.dispatchEvent(new CustomEvent('kosly:video-state', { detail: { playing: false } })); });
     $$('[data-video-chapter]').forEach(function (button) {
       button.addEventListener('click', function () {
         var seconds = Number(button.dataset.videoChapter || 0);
-        player.currentTime(seconds);
-        if (typeof player.play === 'function') player.play().catch(function () {});
+        var seekAndPlay = function () {
+          player.currentTime(seconds);
+          if (typeof player.play === 'function') player.play();
+        };
+        if (player.readyState() > 0) seekAndPlay();
+        else player.one('loadedmetadata', seekAndPlay);
       });
+    });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState !== 'visible' && !player.paused()) player.pause();
     });
   })();
 });
