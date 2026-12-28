@@ -137,7 +137,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://vjs.zencdn.net/8.23.1/video-js.css">
   <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.fog.min.js"></script>
+  <script src="https://vjs.zencdn.net/8.23.1/video.min.js"></script>
   <script src="js/script.js"></script>
 </head>
 <body class="kosly-body text-light-on-surface dark:text-dark-on-surface font-body antialiased">
@@ -216,7 +220,9 @@
     <main id="top" class="flex-1">
 
       <!-- 2. Hero Section -->
-      <section class="hero-bg kosly-sec py-section-sm lg:py-section-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <section id="hero" class="hero-bg kosly-sec py-section-sm lg:py-section-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div id="hero-vanta" class="hero-vanta" aria-hidden="true"></div>
+        <div class="hero-vanta-overlay" aria-hidden="true"></div>
         <div class="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
 
           <!-- Left Column: Copy & CTAs -->
@@ -368,6 +374,34 @@
             </div>
           </div>
 
+        </div>
+      </section>
+
+      <!-- 2b. Video Walkthrough -->
+      <section id="walkthrough" class="kosly-sec sec-surface py-section-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Walkthrough 1 menit</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Dari pencatatan manual ke Kosly</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">Lihat alur Before–After pengelolaan kamar, tagihan, kwitansi, dan rekap kos.</p>
+          </div>
+          <div class="walkthrough-player">
+            <video
+              id="kosly-walkthrough"
+              class="video-js vjs-big-play-centered"
+              controls
+              preload="none"
+              poster="assets/kosly-logo.png"
+              playsinline
+              aria-label="Video walkthrough Before-After Kosly"
+            >
+              <source src="assets/video/walktrough/kosly-walktrough-before-after.mp4" type="video/mp4">
+            </video>
+            <div class="walkthrough-chapters" aria-label="Bagian video">
+              <button type="button" data-video-chapter="0"><span>0:00</span> Before</button>
+              <button type="button" data-video-chapter="30"><span>0:30</span> After</button>
+            </div>
+          </div>
         </div>
       </section>
 
