@@ -19,7 +19,6 @@ document.addEventListener('DOMContentLoaded', function () {
     btn.addEventListener('click', function () {
       var dark = root.classList.toggle('dark');
       try { localStorage.setItem('kosly-theme', dark ? 'dark' : 'light'); } catch (e) {}
-      document.dispatchEvent(new CustomEvent('kosly-theme-change'));
     });
   });
 
@@ -137,87 +136,11 @@ document.addEventListener('DOMContentLoaded', function () {
     b.addEventListener('click', function () { copyText(b.dataset.copy).then(showToast).catch(function () {}); });
   });
 
-  /* 10. Vanta FOG pada hero: statis saat hemat baterai/dikurangi gerak */
-  (function initHeroVanta() {
-    var hero = $('#hero'), target = $('#hero-vanta');
-    if (!hero || !target) return;
-    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var mobile = window.matchMedia('(max-width: 767px)');
-    var effect = null;
-    var videoPlaying = false;
-
-    function hasWebGL() {
-      try {
-        var canvas = document.createElement('canvas');
-        return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
-      } catch (e) { return false; }
-    }
-
-    function destroyEffect() {
-      if (effect && typeof effect.destroy === 'function') effect.destroy();
-      effect = null;
-    }
-
-    function startEffect() {
-      if (effect || reduceMotion.matches || mobile.matches || document.visibilityState !== 'visible') return;
-      if (!hasWebGL() || !window.THREE || !window.VANTA || !window.VANTA.FOG) {
-        hero.classList.add('vanta-fallback');
-        return;
-      }
-      try {
-        effect = window.VANTA.FOG({
-          el: target,
-          mouseControls: false,
-          touchControls: false,
-          gyroControls: false,
-          minHeight: 200,
-          minWidth: 200,
-          highlightColor: root.classList.contains('dark') ? 0x84D6B9 : 0xB9E6D5,
-          midtoneColor: 0x198764,
-          lowlightColor: root.classList.contains('dark') ? 0x0B1712 : 0xEAF4EF,
-          baseColor: root.classList.contains('dark') ? 0x070B09 : 0xF9FAF9,
-          blurFactor: .55,
-          speed: .55,
-          zoom: .85
-        });
-      } catch (e) {
-        destroyEffect();
-        hero.classList.add('vanta-fallback');
-      }
-    }
-
-    function syncEffect() {
-      if (reduceMotion.matches || mobile.matches || document.visibilityState !== 'visible' || videoPlaying) {
-        destroyEffect();
-        hero.classList.add('vanta-fallback');
-      } else {
-        hero.classList.remove('vanta-fallback');
-        startEffect();
-      }
-    }
-
-    document.addEventListener('visibilitychange', syncEffect);
-    mobile.addEventListener('change', syncEffect);
-    reduceMotion.addEventListener('change', syncEffect);
-    document.addEventListener('kosly:video-state', function (event) {
-      videoPlaying = !!(event.detail && event.detail.playing);
-      syncEffect();
-    });
-    document.addEventListener('kosly-theme-change', function () {
-      destroyEffect();
-      syncEffect();
-    });
-    syncEffect();
-  })();
-
-  /* 11. Video.js walkthrough & chapter jump */
+  /* 10. Video.js walkthrough & chapter jump */
   (function initWalkthrough() {
     var video = $('#kosly-walkthrough');
     if (!video || !window.videojs) return;
-    var player = window.videojs(video, { preload: 'none', fluid: true, responsive: true });
-    player.on('play', function () { document.dispatchEvent(new CustomEvent('kosly:video-state', { detail: { playing: true } })); });
-    player.on('pause', function () { document.dispatchEvent(new CustomEvent('kosly:video-state', { detail: { playing: false } })); });
-    player.on('ended', function () { document.dispatchEvent(new CustomEvent('kosly:video-state', { detail: { playing: false } })); });
+    var player = window.videojs(video, { fluid: true, responsive: true });
     $$('[data-video-chapter]').forEach(function (button) {
       button.addEventListener('click', function () {
         var seconds = Number(button.dataset.videoChapter || 0);
