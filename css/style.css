@@ -57,6 +57,14 @@ html.dark [data-reveal].is-visible:hover { border-color: #84D6B9; }
 /* ===== FAQ: konten dianimasikan lewat JS ===== */
 details > summary::-webkit-details-marker { display: none; }
 details { overflow: hidden; }
+.faq-chevron {
+  width: 24px !important;
+  height: 24px !important;
+  font-size: 24px !important;
+  line-height: 24px !important;
+  overflow: visible !important;
+  flex-shrink: 0;
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
